@@ -1,7 +1,11 @@
 {
   "name": "my-resume-generator",
   "private": true,
-  "scripts": {},
+  "scripts": {
+    "lint": "biome lint",
+    "format": "biome format --write",
+    "check": "biome check"
+  },
   "devDependencies": {
     "@biomejs/biome": "2.5.15"
   }
