@@ -2,6 +2,8 @@
   "name": "my-resume-generator",
   "private": true,
   "scripts": {
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
     "lint": "biome lint",
     "format": "biome format --write",
     "check": "biome check"
