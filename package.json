@@ -2,6 +2,7 @@
   "name": "my-resume-generator",
   "private": true,
   "scripts": {
+    "dev": "pnpm --filter @resume/shared build && pnpm -r --parallel dev",
     "build": "pnpm -r build",
     "test": "pnpm -r test",
     "lint": "biome lint",
