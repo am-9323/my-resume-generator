@@ -1,3 +1,10 @@
 packages:
   - apps/*
   - packages/*
+
+# 複数のパッケージで使う依存のバージョンを、ここで1か所にまとめる。
+# 各 package.json には "catalog:" と書く。
+catalog:
+  # 7（Go 製のネイティブ版）は Nest CLI が動かないため、6.0 系に留める
+  typescript: ~6.0.3
+  '@types/node': ^24.13.3

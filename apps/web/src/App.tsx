@@ -1,4 +1,3 @@
-import { hello } from '@resume/shared';
 import { useEffect, useState } from 'react';
 
 function App() {
@@ -21,7 +20,6 @@ function App() {
     <main>
       <h1>履歴書・職務経歴書ジェネレーター</h1>
       <p>API からの応答: {message}</p>
-      <p>web から読んだ shared: {hello}</p>
     </main>
   );
 }
