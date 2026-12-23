@@ -49,6 +49,14 @@ docs/
 | Lint・フォーマット    | Biome                              | lint と整形を1つで行う。設定はルートの `biome.json`        |
 | CI                    | GitHub Actions                     | lint・型チェック・テスト                                   |
 
+### 選ばなかった案
+
+- **バックエンド：Hono** → NestJS にした。DI やレイヤー構成を学ぶため
+- **ORM：Drizzle** → Prisma にした。NestJS との定番の組み合わせで、親子データの保存もしやすいため
+- **モノレポ：Nx** → 検討したうえで見送り、pnpm workspaces にした
+- **web のデプロイ先：Cloudflare Pages** → Workers（Static Assets）にした
+- **Lint・フォーマット：OxLint + Prettier、OxLint + oxfmt** → Biome にした。1つのツールとルートの1つの設定で全アプリを扱えるため。OxLint の型を使う lint（TypeScript 本体を使うので正確）は手放した
+
 ## 4. デプロイ
 
 | 対象                 | デプロイ先                          | 備考                                                                                                                                                                 |
