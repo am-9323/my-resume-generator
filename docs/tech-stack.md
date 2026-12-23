@@ -46,8 +46,16 @@ docs/
 | ファイル保存          | Supabase Storage（非公開バケット） | 写真の表示には API が署名付きURLを発行する                 |
 | PDF生成               | HTML/CSS → Playwright（Chromium）  | API 側で生成する。詳細は試作で確定させる                   |
 | テスト                | Vitest                             | E2E は必要になってから検討                                 |
-| Lint・フォーマット    | OxLint                             |                                                            |
+| Lint・フォーマット    | Biome                              | lint と整形を1つで行う。設定はルートの `biome.json`        |
 | CI                    | GitHub Actions                     | lint・型チェック・テスト                                   |
+
+### 選ばなかった案
+
+- **バックエンド：Hono** → NestJS にした。DI やレイヤー構成を学ぶため
+- **ORM：Drizzle** → Prisma にした。NestJS との定番の組み合わせで、親子データの保存もしやすいため
+- **モノレポ：Nx** → 検討したうえで見送り、pnpm workspaces にした
+- **web のデプロイ先：Cloudflare Pages** → Workers（Static Assets）にした
+- **Lint・フォーマット：OxLint + Prettier、OxLint + oxfmt** → Biome にした。1つのツールとルートの1つの設定で全アプリを扱えるため。OxLint の型を使う lint（TypeScript 本体を使うので正確）は手放した
 
 ## 4. デプロイ
 
