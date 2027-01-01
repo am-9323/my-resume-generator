@@ -1,11 +1,11 @@
 # CLAUDE.md
 
-履歴書・職務経歴書のデータをユーザーごとに保持し、PDF として出力する個人開発の Web アプリ。
+履歴書・職務経歴書のデータを保持し、PDF として出力する個人開発の Web アプリ。利用者は1人で、Mac 上だけで動かす。
 
 ## 最初に読む資料
 
 - `docs/requirements.md`：要件定義
-- `docs/tech-stack.md`：技術スタック、認可の方針、運用上の注意
+- `docs/tech-stack.md`：技術スタック、動かし方、アクセスの制限
 
 ## Claude Code の Skill・サブエージェントの整備
 
