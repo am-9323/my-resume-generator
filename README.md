@@ -30,7 +30,7 @@ pnpm dev
 | --- | --- |
 | `pnpm db:up` | DB を起動し、接続できるようになるまで待つ |
 | `pnpm db:down` | DB を停止する。データは Docker のボリュームに残る |
-| `pnpm db:migrate` | `schema.prisma` の変更からマイグレーションを作って開発用 DB に適用し、Prisma Client を作り直す |
+| `pnpm db:migrate` | `schema.prisma` の変更からマイグレーションを作って開発用 DB に適用し、Prisma Client を作り直す。名前は `pnpm db:migrate --name <名前>` で付ける |
 
 ## テスト
 
