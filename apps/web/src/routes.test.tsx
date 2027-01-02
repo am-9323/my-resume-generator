@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { describe, expect, it, vi } from 'vitest';
+import { notifyDeleted, notifySaved } from '@/lib/notify';
 import { navigationItems } from '@/navigation';
 import { routes } from '@/routes';
 
@@ -75,6 +76,16 @@ describe('画面遷移', () => {
     expect(
       screen.getByRole('navigation', { name: 'メインメニュー' }),
     ).toBeVisible();
+  });
+
+  it('どのページでも、保存と削除の完了を表示できる', async () => {
+    renderAt('/licenses');
+
+    notifySaved();
+    notifyDeleted();
+
+    expect(await screen.findByText('保存しました')).toBeInTheDocument();
+    expect(await screen.findByText('削除しました')).toBeInTheDocument();
   });
 
   it('ページの中でエラーが起きても、メニューは残る', () => {

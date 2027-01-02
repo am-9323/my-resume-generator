@@ -25,10 +25,12 @@ describe('ErrorState', () => {
     expect(onRetry).toHaveBeenCalledOnce();
   });
 
-  it('再試行の通信中は、ボタンを押せない', () => {
-    render(<ErrorState onRetry={() => {}} isRetrying />);
+  it('再試行の通信中は、押しても再試行しない', async () => {
+    const onRetry = vi.fn();
+    render(<ErrorState onRetry={onRetry} isRetrying />);
 
-    expect(screen.getByRole('button', { name: '再試行中…' })).toBeDisabled();
+    await userEvent.click(screen.getByRole('button', { name: '再試行中…' }));
+    expect(onRetry).not.toHaveBeenCalled();
   });
 });
 
@@ -81,7 +83,9 @@ describe('DeleteConfirmDialog', () => {
 
     await userEvent.click(screen.getByRole('button', { name: '削除する' }));
 
-    expect(screen.getByRole('button', { name: '削除中…' })).toBeDisabled();
+    const deletingButton = screen.getByRole('button', { name: '削除中…' });
+    expect(deletingButton).toHaveFocus();
+    await userEvent.click(deletingButton);
     await userEvent.keyboard('{Escape}');
     expect(screen.getByRole('alertdialog')).toBeVisible();
 
@@ -108,5 +112,17 @@ describe('DeleteConfirmDialog', () => {
     await waitFor(() =>
       expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument(),
     );
+  });
+
+  it('失敗したあとに開き直すと、前回のエラーは残らない', async () => {
+    await openDialog(() => Promise.reject(new Error('failed')));
+    await userEvent.click(screen.getByRole('button', { name: '削除する' }));
+    await screen.findByRole('alert');
+
+    await userEvent.click(screen.getByRole('button', { name: 'キャンセル' }));
+    await userEvent.click(await screen.findByRole('button', { name: '削除' }));
+
+    expect(screen.getByRole('alertdialog')).toBeVisible();
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   });
 });

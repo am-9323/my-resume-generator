@@ -11,8 +11,8 @@
 
 | 場面 | 使うもの |
 |---|---|
-| 読み込み中 | `LoadingState` |
-| 読み込みの失敗 | `ErrorState`（`onRetry` に `refetch`、`isRetrying` に `isFetching` を渡す） |
+| 読み込み中 | `LoadingState`（`isPending` のとき） |
+| 読み込みの失敗 | `ErrorState`（`isError` のとき。`onRetry` に `refetch`、`isRetrying` に `isFetching` を渡す。一度も取得できていないときに再試行すると `isPending` に戻り、`LoadingState` の方が表示される） |
 | 保存・削除の完了 | `notifySaved()`、`notifyDeleted()`（`src/lib/notify.ts`） |
 | 削除の確認 | `DeleteConfirmDialog`（`onConfirm` に `mutateAsync` を呼ぶ関数を渡す） |
 

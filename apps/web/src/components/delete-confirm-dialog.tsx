@@ -1,4 +1,4 @@
-import { type ReactNode, useState } from 'react';
+import { type ReactElement, useState } from 'react';
 import {
   AlertDialog,
   AlertDialogCancel,
@@ -18,8 +18,8 @@ type Props = {
   description?: string;
   /** 失敗したら reject する。ダイアログは閉じず、失敗したことを表示する */
   onConfirm: () => Promise<unknown>;
-  /** ダイアログを開くボタン */
-  children: ReactNode;
+  /** ダイアログを開くボタン（要素を1つだけ渡す） */
+  children: ReactElement;
 };
 
 export function DeleteConfirmDialog({
@@ -42,6 +42,9 @@ export function DeleteConfirmDialog({
   };
 
   const handleConfirm = async () => {
+    if (isDeleting) {
+      return;
+    }
     setIsDeleting(true);
     setHasError(false);
     try {
@@ -75,7 +78,9 @@ export function DeleteConfirmDialog({
             type="button"
             variant="destructive"
             onClick={handleConfirm}
-            disabled={isDeleting}
+            // disabled にすると、押した直後にフォーカスが外れてしまう
+            aria-disabled={isDeleting}
+            className="aria-disabled:opacity-50"
           >
             {isDeleting ? '削除中…' : '削除する'}
           </Button>

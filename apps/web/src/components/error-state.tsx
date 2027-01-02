@@ -6,7 +6,10 @@ type Props = {
   title?: string;
   description?: string;
   onRetry?: () => void;
-  /** 再試行の通信中は true にする（TanStack Query の isFetching） */
+  /**
+   * 再試行の通信中は true にする（TanStack Query の isFetching）。
+   * 一度も取得できていないときの再試行では、isPending に戻るので LoadingState の方が表示される
+   */
   isRetrying?: boolean;
 };
 
@@ -27,8 +30,10 @@ export function ErrorState({
         <Button
           type="button"
           variant="outline"
-          onClick={onRetry}
-          disabled={isRetrying}
+          onClick={isRetrying ? undefined : onRetry}
+          // disabled にすると、押した直後にフォーカスが外れてしまう
+          aria-disabled={isRetrying}
+          className="aria-disabled:opacity-50"
         >
           {isRetrying ? '再試行中…' : '再試行'}
         </Button>
