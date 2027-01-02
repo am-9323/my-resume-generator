@@ -1,0 +1,28 @@
+# 開発用とテスト用の DB。普段使い用の DB はここには入れない。
+# 名前を固定し、どのフォルダ（git worktree など）から起動しても同じコンテナとボリュームを使う。
+name: my-resume-generator
+
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      # 127.0.0.1 からしか接続できない開発用の DB なので、固定の値にしている
+      POSTGRES_USER: resume
+      POSTGRES_PASSWORD: resume
+      # テスト用の resume_test は、テストの実行時に Prisma が作る
+      POSTGRES_DB: resume_dev
+    ports:
+      # 127.0.0.1 を外すと、同じネットワークの端末から接続できてしまう。
+      # Mac に直接入れた PostgreSQL（5432）とぶつからないように、5433 を使う
+      - '127.0.0.1:5433:5432'
+    volumes:
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      # 初期化中の一時的なサーバーは TCP で待ち受けないので、-h を付けて区別する
+      test: ['CMD', 'pg_isready', '-h', '127.0.0.1', '-U', 'resume', '-d', 'resume_dev']
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  db-data:

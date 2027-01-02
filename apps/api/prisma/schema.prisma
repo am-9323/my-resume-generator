@@ -1,0 +1,9 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+// 接続先は prisma7.config.ts で環境変数から読む
+datasource db {
+  provider = "postgresql"
+}

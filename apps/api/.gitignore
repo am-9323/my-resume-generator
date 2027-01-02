@@ -3,6 +3,9 @@
 /node_modules
 /build
 
+# Prisma Client（prisma generate で作る）
+/src/generated
+
 # TypeScript build cache
 *.tsbuildinfo
 
