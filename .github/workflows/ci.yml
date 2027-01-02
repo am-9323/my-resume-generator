@@ -33,5 +33,16 @@ jobs:
       - run: pnpm check
       - run: pnpm typecheck
       - run: pnpm test
+
+      # PDF の生成に使う Chromium
+      - run: pnpm --filter api exec playwright install --with-deps --only-shell chromium
       - run: pnpm test:e2e
       - run: pnpm build
+
+      # レイアウトを PR で確認できるように、固定データの PDF を残す
+      - run: pnpm --filter api pdf:sample
+      - uses: actions/upload-artifact@v7
+        with:
+          name: pdf-sample
+          path: apps/api/output/
+          if-no-files-found: error
