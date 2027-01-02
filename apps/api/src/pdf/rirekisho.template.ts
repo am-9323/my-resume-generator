@@ -172,16 +172,16 @@ h1, h2 { font-weight: normal; }
 .page + .page { break-before: page; }
 .page > * { position: absolute; }
 
-.title { left: ${mm(20)}; top: ${mm(27)}; font-size: ${pt(20)}; }
+.title { left: ${mm(20)}; top: ${mm(27)}; font-size: ${pt(20)}; letter-spacing: ${mm(-1.1)}; }
 .created-on { right: ${mm(68.5)}; top: ${mm(31)}; }
 .photo {
   left: ${mm(150.1)}; top: ${mm(27.7)}; width: ${mm(30)}; height: ${mm(40)};
-  padding: ${mm(5)} ${mm(2)} 0; border: ${mm(0.2)} dashed #888; font-size: ${pt(8)};
+  padding: ${mm(5)} ${mm(1.5)} 0; border: ${mm(0.2)} dashed #888; font-size: ${pt(8)}; white-space: nowrap;
 }
 .photo-title { margin-bottom: ${mm(3.7)}; text-align: center; }
 
 .kana {
-  display: flex; align-items: center; height: ${mm(5.67)}; padding-left: ${mm(2.5)};
+  display: flex; align-items: center; height: ${mm(5.37)}; padding-left: ${mm(2.5)};
   border-bottom: ${thin}; font-size: ${pt(10)}; white-space: nowrap;
 }
 .name {
@@ -222,6 +222,7 @@ h1, h2 { font-weight: normal; }
 .row { display: flex; height: ${mm(9.086)}; }
 .row + .row { border-top: ${thick}; }
 .row.heading { height: ${mm(7.62)}; }
+.row.heading:first-child { height: ${mm(7.28)}; }
 .row > span { display: flex; align-items: center; }
 .row .year { justify-content: center; width: ${mm(19.3)}; border-right: ${thin}; }
 .row .month { justify-content: center; width: ${mm(9.1)}; border-right: ${thick}; }
@@ -242,6 +243,7 @@ h1, h2 { font-weight: normal; }
 }
 .requests-heading small { font-size: ${pt(9)}; }
 .request-row { display: flex; align-items: center; height: ${mm(9.1)}; padding: 0 ${mm(3)}; }
+.request-row:first-of-type { height: ${mm(8.76)}; }
 .request-row + .request-row { border-top: ${thick}; }
 .footnote { left: ${mm(19.5)}; top: ${mm(277)}; font-size: ${pt(8)}; }
 `;
