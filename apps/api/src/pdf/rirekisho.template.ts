@@ -224,8 +224,8 @@ h1, h2 { font-weight: normal; }
 .row.heading { height: ${mm(7.62)}; }
 .row.heading:first-child { height: ${mm(7.28)}; }
 .row > span { display: flex; align-items: center; }
-.row .year { justify-content: center; width: ${mm(19.3)}; border-right: ${thin}; }
-.row .month { justify-content: center; width: ${mm(9.1)}; border-right: ${thick}; }
+.row .year { justify-content: center; width: ${mm(19.34)}; border-right: ${thin}; }
+.row .month { justify-content: center; width: ${mm(9.4)}; border-right: ${thick}; }
 .row .text { flex: 1; padding: 0 ${mm(3)}; white-space: nowrap; }
 .row .center { justify-content: center; }
 .row .right { justify-content: flex-end; }
