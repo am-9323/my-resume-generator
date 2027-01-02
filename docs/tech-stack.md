@@ -52,13 +52,15 @@ docs/
 | DB                    | PostgreSQL（Docker）               | Docker Compose で起動し、データは Docker のボリュームに残す |
 | ORM・マイグレーション | Prisma（prisma migrate）           | NestJS 公式ドキュメントの手順に沿って PrismaService を作る  |
 | 証明写真の保存        | PostgreSQL                         | 切り抜いた画像だけを DB に保存する                          |
-| PDF生成               | HTML/CSS → Playwright（Chromium）  | API 側で生成し、ファイルは残さない。詳細は試作で確定させる  |
+| PDF生成               | HTML/CSS → Playwright（Chromium）  | API 側で生成し、ファイルは残さない（ADR 0004）              |
+| PDFのフォント         | BIZ UD明朝（OFL 1.1）              | `apps/api/assets/fonts/` に置き、PDF に埋め込む             |
 | テスト                | Vitest                             | E2E は必要になってから検討                                  |
 | Lint・フォーマット    | Biome                              | lint と整形を1つで行う。設定はルートの `biome.json`         |
 | CI                    | GitHub Actions                     | lint・型チェック・テスト・ビルド                            |
 
 ### 選ばなかった案
 
+- **PDF生成：Excel テンプレートに書き込んで変換** → HTML/CSS で様式例を再現した。フォントの置き換えによるずれや、行数の制御が難しいため
 - **バックエンド：Hono** → NestJS にした。DI やレイヤー構成を学ぶため
 - **ORM：Drizzle** → Prisma にした。NestJS との定番の組み合わせで、親子データの保存もしやすいため
 - **モノレポ：Nx** → 検討したうえで見送り、pnpm workspaces にした
@@ -68,6 +70,14 @@ docs/
 - **API のコンテナ化** → Mac 上で直接動かす。イメージを作らずに済み、構成が単純になるため
 
 ## 4. 動かし方
+
+初回と Playwright の更新後は、PDF の生成に使う Chromium を入れる。
+
+```bash
+pnpm --filter api exec playwright install --only-shell chromium
+```
+
+履歴書のレイアウトは、`pnpm --filter api pdf:sample` で固定データの PDF を `apps/api/output/` に作って確かめる。
 
 DB は用途ごとに3つに分ける。開発中の操作やテストで、普段使いのデータを消さないため。
 
@@ -99,5 +109,4 @@ DB は用途ごとに3つに分ける。開発中の操作やテストで、普�
 
 ## 7. 未決事項
 
-- [ ] PDF生成方式を試作で検証する（日本語フォントの選定と埋め込み、厚労省様式の罫線の再現性、生成時間）
-  - 履歴書は、配布されている Excel を寸法の見本にして HTML/CSS で再現する方針（Excel テンプレートに書き込んで変換する方式は、フォントの置き換えによるずれや行数の制御が難しいため採らない）
+なし
