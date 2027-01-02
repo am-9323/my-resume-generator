@@ -1,32 +1,19 @@
-# React + TypeScript + Vite
+# web
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+履歴書・職務経歴書アプリの画面。React + Vite で作る。起動やテストは、リポジトリのルートで `pnpm dev`、`pnpm test` を実行する。
 
-Currently, two official plugins are available:
+## ページを作るとき
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- ページは `src/pages/` に1ファイルずつ置き、`src/routes.tsx` と `src/navigation.ts`（メニュー）に登録する
+- 見出しは `PageHeader` を使う
 
-## React Compiler
+## 表示の共通部品
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| 場面 | 使うもの |
+|---|---|
+| 読み込み中 | `LoadingState` |
+| 読み込みの失敗 | `ErrorState`（`onRetry` に `refetch`、`isRetrying` に `isFetching` を渡す） |
+| 保存・削除の完了 | `notifySaved()`、`notifyDeleted()`（`src/lib/notify.ts`） |
+| 削除の確認 | `DeleteConfirmDialog`（`onConfirm` に `mutateAsync` を呼ぶ関数を渡す） |
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+ボタンなどの基本の部品は、shadcn/ui のコードを `src/components/ui/` に置いて使う。

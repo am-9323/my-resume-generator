@@ -1,5 +1,11 @@
 {
   "files": [],
+  // shadcn の CLI が、エイリアスをこのファイルから読む
+  "compilerOptions": {
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
   "references": [
     { "path": "./tsconfig.app.json" },
     { "path": "./tsconfig.node.json" }
