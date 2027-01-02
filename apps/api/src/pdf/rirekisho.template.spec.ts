@@ -9,7 +9,7 @@ describe('renderRirekisho', () => {
 
     for (const label of [
       '履　歴　書',
-      '現在',
+      '令和9年1月2日現在',
       '写真をはる位置',
       'ふりがな',
       '氏　　名',

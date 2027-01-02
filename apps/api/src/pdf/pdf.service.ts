@@ -16,8 +16,7 @@ export class PdfService implements OnModuleDestroy {
   private fontUrl?: Promise<string>;
 
   async createRirekisho(content: RirekishoContent): Promise<Buffer> {
-    this.fontUrl ??= loadFontUrl();
-    return this.print(renderRirekisho(content, await this.fontUrl));
+    return this.print(renderRirekisho(content, await this.getFontUrl()));
   }
 
   async onModuleDestroy(): Promise<void> {
@@ -25,13 +24,23 @@ export class PdfService implements OnModuleDestroy {
     await browser?.close();
   }
 
+  /** 一度読んだら使い回す。失敗したときは覚えず、次の呼び出しで読み直す */
+  private getFontUrl(): Promise<string> {
+    this.fontUrl ??= loadFontUrl().catch((error) => {
+      this.fontUrl = undefined;
+      throw error;
+    });
+    return this.fontUrl;
+  }
+
   private async print(html: string): Promise<Buffer> {
     const browser = await this.launchBrowser();
     const page = await browser.newPage();
     try {
       await page.setContent(html);
+      // 読み込めなければ例外になる。OS のフォントで代わりに出力されるのを防ぐ
       await page.evaluate(async () => {
-        await document.fonts.ready;
+        await Promise.all([...document.fonts].map((font) => font.load()));
       });
       return await page.pdf({
         format: 'A4',
@@ -45,9 +54,17 @@ export class PdfService implements OnModuleDestroy {
 
   /** 起動に時間がかかるので、最初の1回だけ起動して使い回す */
   private async launchBrowser(): Promise<Browser> {
-    const current = await this.browser?.catch(() => undefined);
-    if (!current?.isConnected()) {
-      this.browser = chromium.launch();
+    const previous = this.browser;
+    const current = await previous?.catch(() => undefined);
+    // 待っている間に、同時に来た別の呼び出しが起動していたら、それを使う
+    if (!current?.isConnected() && this.browser === previous) {
+      // 既定では Playwright がシグナルを受け取り、SIGTERM で API が終了しなくなる。
+      // 終了時は Nest の onModuleDestroy で閉じる
+      this.browser = chromium.launch({
+        handleSIGINT: false,
+        handleSIGTERM: false,
+        handleSIGHUP: false,
+      });
     }
     return this.browser as Promise<Browser>;
   }
