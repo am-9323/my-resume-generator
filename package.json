@@ -10,7 +10,10 @@
     "test:e2e": "pnpm -r test:e2e",
     "lint": "biome lint",
     "format": "biome format --write",
-    "check": "biome check"
+    "check": "biome check",
+    "db:up": "docker compose up --detach --wait",
+    "db:down": "docker compose down",
+    "db:migrate": "pnpm --filter api db:migrate"
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.15"

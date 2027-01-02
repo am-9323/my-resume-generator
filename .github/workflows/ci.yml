@@ -33,5 +33,7 @@ jobs:
       - run: pnpm check
       - run: pnpm typecheck
       - run: pnpm test
+      - run: cp apps/api/.env.example apps/api/.env
+      - run: pnpm db:up
       - run: pnpm test:e2e
       - run: pnpm build

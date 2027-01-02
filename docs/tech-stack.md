@@ -50,7 +50,7 @@ docs/
 | API仕様               | @nestjs/swagger（OpenAPI）         |                                                             |
 | APIクライアント       | openapi-typescript + openapi-fetch | OpenAPI からフロントの型を生成する                          |
 | DB                    | PostgreSQL（Docker）               | Docker Compose で起動し、データは Docker のボリュームに残す |
-| ORM・マイグレーション | Prisma（prisma migrate）           | NestJS 公式ドキュメントの手順に沿って PrismaService を作る  |
+| ORM・マイグレーション | Prisma 7（prisma migrate）         | NestJS 公式ドキュメントの手順に沿って PrismaService を作る。8 には `prisma migrate` がなく、公式の手順も 7 が前提のため、7 に留める |
 | 証明写真の保存        | PostgreSQL                         | 切り抜いた画像だけを DB に保存する                          |
 | PDF生成               | HTML/CSS → Playwright（Chromium）  | API 側で生成し、ファイルは残さない。詳細は試作で確定させる  |
 | テスト                | Vitest                             | E2E は必要になってから検討                                  |
@@ -76,6 +76,8 @@ DB は用途ごとに3つに分ける。開発中の操作やテストで、普�
 | 普段使い用 | 本物の経歴を入れる。バックアップと復元の対象       |
 | 開発用     | 開発中の動作確認に使う。作り直してよい             |
 | テスト用   | 自動テストに使う。テストのたびに中身が変わってよい |
+
+開発用（`resume_dev`）とテスト用（`resume_test`）は、ルートの `compose.yaml` で起動する1つの PostgreSQL に置く。使い方は `README.md` を参照。
 
 - 普段使いでは、コマンド1つで DB とアプリを起動する。ビルドした画面を API から配信し、1つの URL で開く
 - 開発中のアプリと普段使いのアプリは、ポートを分けて同時に起動できるようにする
